@@ -75,7 +75,7 @@ export const Colors = {
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Typography = {
-  displayLg: { fontFamily: 'SpaceGrotesk_700Bold', fontSize: 40, lineHeight: 46, letterSpacing: -0.5 },
+  displayLg: { fontFamily: 'SpaceGrotesk_700Bold', fontSize: 32, lineHeight: 46, letterSpacing: -0.5 },
   headlineMd: { fontFamily: 'SpaceGrotesk_600SemiBold', fontSize: 22, lineHeight: 28, letterSpacing: -0.2 },
   titleLg: { fontFamily: 'SpaceGrotesk_600SemiBold', fontSize: 18, lineHeight: 24, letterSpacing: -0.1 },
   titleMd: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 20, letterSpacing: 0 },

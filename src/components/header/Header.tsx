@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import GeminiIcon from "../../assets/GeminiIcon";
 import { getTodayDate } from "../../utils/dates";
 import CustomText from "../customText/CustomText";
+import Navbar from "./Navbar";
 
 export default function Header() {
     const styles = useStyles();
@@ -28,6 +29,7 @@ export default function Header() {
                     </Pressable>
                 </View>
             </View>
+            <Navbar />
         </SafeAreaView>
     );
 }
