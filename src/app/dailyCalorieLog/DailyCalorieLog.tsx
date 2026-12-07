@@ -7,11 +7,11 @@ import { useTheme } from '@/hooks/use-theme';
 import { useGemini } from '@/hooks/useGemini';
 import { extractGeminiResponseText } from '@/utils/helper';
 
-const ChatScreen = () => {
-    const { res: geminiResponse, isLoading, error, fetchGeminiResponse } = useGemini();
-    const { value: inputValue, handleChange: handleInputChange } = useInput();
-    
-    const styles = useStyles();
+const DailyCalorieLog = () => {
+  const { res: geminiResponse, isLoading, error, fetchGeminiResponse } = useGemini();
+  const { value: inputValue, handleChange: handleInputChange } = useInput();
+
+  const styles = useStyles();
 
   const onPress = () => {
     if (!inputValue) return;
@@ -50,43 +50,43 @@ const ChatScreen = () => {
 const useStyles = () => {
   const theme = useTheme();
   return StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    gap: Spacing.three,
-    marginTop: Spacing.five,
-  },
-  input: {
-    ...Typography.bodyLg,
-    width: 200,
-    height: 30,
-    borderColor: theme.outlineVariant,
-    borderWidth: 1,
-    color: theme.onSurface,
-  },
-  button: {
-    maxHeight: 30,
-    maxWidth: 150,
-    padding: Spacing.two,
-    flex: 1,
-    backgroundColor: theme.primary,
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  text: {
-    ...Typography.bodyLg,
-    color: theme.onSurface,
-  },
-  buttonText: {
-    ...Typography.labelLg,
-    color: theme.onPrimary,
-  }
+    container: {
+      flex: 1,
+      justifyContent: 'center',
+      gap: Spacing.three,
+      marginTop: Spacing.five,
+    },
+    input: {
+      ...Typography.bodyLg,
+      width: 200,
+      height: 30,
+      borderColor: theme.outlineVariant,
+      borderWidth: 1,
+      color: theme.onSurface,
+    },
+    button: {
+      maxHeight: 30,
+      maxWidth: 150,
+      padding: Spacing.two,
+      flex: 1,
+      backgroundColor: theme.primary,
+    },
+    safeArea: {
+      flex: 1,
+      paddingHorizontal: Spacing.four,
+      alignItems: 'center',
+      gap: Spacing.three,
+      paddingBottom: BottomTabInset + Spacing.three,
+      maxWidth: MaxContentWidth,
+    },
+    text: {
+      ...Typography.bodyLg,
+      color: theme.onSurface,
+    },
+    buttonText: {
+      ...Typography.labelLg,
+      color: theme.onPrimary,
+    }
   });
 };
-export default ChatScreen
+export default DailyCalorieLog

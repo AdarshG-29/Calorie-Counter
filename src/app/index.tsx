@@ -1,10 +1,10 @@
-import ChatScreen from './chatScreen/ChatScreen';
+import DailyCalorieLog from './dailyCalorieLog/DailyCalorieLog';
 
 export default function HomeScreen() {
  
   return (
-   <ChatScreen/>
+   <DailyCalorieLog/>
   );
 }
 
-
+  
