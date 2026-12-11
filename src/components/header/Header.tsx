@@ -38,7 +38,7 @@ const useStyles = () => {
     const colors = useTheme();
     return StyleSheet.create({
         container: {
-            padding: Spacing.three,
+            padding: Spacing.four,
         },
         headerContainer: {
             flexDirection: 'row',
@@ -50,7 +50,7 @@ const useStyles = () => {
             flexDirection: 'row',
             gap: Spacing.half,
             alignItems: 'center',
-            height: Spacing.five,
+            height: Spacing.six,
             paddingHorizontal: Spacing.one,
         },
         buttonPressed: {

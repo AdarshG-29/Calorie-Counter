@@ -43,11 +43,11 @@ const useStyles = () => {
             backgroundColor: colors.surfaceContainer,
             borderColor: colors.outlineVariant,
             borderRadius: BorderRadius.small,
-            marginHorizontal: Spacing.three,
+            marginHorizontal: Spacing.four,
             marginVertical: Spacing.two,
         },
         navbarItem: {
-            paddingHorizontal: Spacing.three,
+            paddingHorizontal: Spacing.four,
             paddingVertical: Spacing.one,
         },
         selectedItem: {
