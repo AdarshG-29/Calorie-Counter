@@ -1,60 +1,84 @@
-import { Keyboard, StyleSheet, TouchableWithoutFeedback } from 'react-native';
+import { ComponentRef, useEffect, useRef } from 'react';
+import { Keyboard, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import AddFoodItems from '@/components/addFoodItems/AddFoodItems';
+import CustomText from '@/components/customText/CustomText';
 import FoodItemsList from '@/components/foodItemsList/FoodItemsList';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { GenerateCalories } from '@/components/generateCalories/GenerateCalories';
+import { BorderRadius, BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+import { useGemini } from '@/hooks/useGemini';
+import { extractGeminiResponseText } from '@/utils/helper';
 
 const DailyCalorieLog = () => {
-  // const { res: geminiResponse, isLoading, error, fetchGeminiResponse } = useGemini();
-  // const { value: inputValue, handleChange: handleInputChange } = useInput();
-
+  const { res: geminiResponse, isLoading, fetchGeminiResponse } = useGemini();
   const styles = useStyles();
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
-  // const onPress = () => {
-  //   if (!inputValue) return;
-  //   fetchGeminiResponse(inputValue);
-  // };
+  const responseText = geminiResponse ? extractGeminiResponseText(geminiResponse) : null;
 
-  // const onHandleInput = (e: { nativeEvent: { text: string } }) => {
-  //   handleInputChange(e.nativeEvent.text);
-  // }
+  useEffect(() => {
+    if (responseText) {
+      scrollRef.current?.scrollToEnd({ animated: true });
+    }
+  }, [responseText]);
 
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+    <View
+      style={styles.root}
+      onStartShouldSetResponder={() => {
+        Keyboard.dismiss();
+        return false;
+      }}
+    >
       <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
-        <AddFoodItems />
-        <FoodItemsList />
-        {/* <TextInput
-          value={inputValue}
-          onChange={onHandleInput}
-          style={styles.input}
-        />
-        <Pressable
-          onPress={onPress}
-          style={styles.button}
-          disabled={isLoading}
+        <ScrollView
+          ref={scrollRef}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={styles.scrollContent}
+          keyboardDismissMode="on-drag"
         >
-          <Text style={styles.buttonText}>Enter</Text>
-        </Pressable>
-        <View>
-          {isLoading && <Text style={styles.text}>Loading...</Text>}
-          {error && <Text style={styles.text}>Error: {error.message}</Text>}
-          {geminiResponse && <Text style={styles.text}>{`Response: ${extractGeminiResponseText(geminiResponse)}`}</Text>}
-        </View> */}
+          <AddFoodItems />
+          <FoodItemsList />
+          {responseText && (
+            <View style={styles.responseCard}>
+              <CustomText typography="bodyMd" textColor="onSurface">
+                {responseText}
+              </CustomText>
+            </View>
+          )}
+        </ScrollView>
+        <GenerateCalories isLoading={isLoading} onCalculate={fetchGeminiResponse} />
       </SafeAreaView>
-    </TouchableWithoutFeedback>
+    </View>
   )
 }
 
 const useStyles = () => {
+  const theme = useTheme();
   return StyleSheet.create({
+    root: {
+      flex: 1,
+    },
     safeArea: {
       flex: 1,
       paddingHorizontal: Spacing.four,
       paddingBottom: BottomTabInset + Spacing.four,
       maxWidth: MaxContentWidth,
     },
+    scrollContent: {
+      paddingBottom: Spacing.six + Spacing.five,
+    },
+    responseCard: {
+      borderWidth: 1,
+      borderColor: theme.outlineVariant,
+      borderRadius: BorderRadius.medium,
+      backgroundColor: theme.surfaceContainer,
+      padding: Spacing.three,
+      marginTop: Spacing.four,
+    },
   });
 };
+
 export default DailyCalorieLog

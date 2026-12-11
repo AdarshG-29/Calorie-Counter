@@ -1,27 +1,14 @@
 import { BorderRadius, Spacing } from '@/constants/theme';
-import { FoodEntry } from '@/db/schema';
 import { useTheme } from '@/hooks/use-theme';
 import { useCalories } from '@/hooks/useCalories';
 import { getFormattedTime } from '@/utils/dates';
 import { Entypo, Ionicons } from '@expo/vector-icons';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import CustomText from '../customText/CustomText';
 
 export default function FoodItemsList() {
     const { entries, removeFood } = useCalories();
     const styles = useStyles();
-
-    const renderItem = ({ item }: { item: FoodEntry }) => (
-        <View style={styles.listItem}>
-            <View style={styles.itemNameContainer}>
-                <CustomText typography="labelLg">{item.name}</CustomText>
-                <CustomText typography="monoSm" textColor="onSurfaceVariant">{getFormattedTime(item.created_at)}</CustomText>
-            </View>
-            <Pressable onPress={() => removeFood(item.id)}>
-                <Ionicons name="close" size={20} style={styles.icon} />
-            </Pressable>
-        </View>
-    );
 
     if (entries.length === 0) {
         return (
@@ -35,13 +22,19 @@ export default function FoodItemsList() {
     }
 
     return (
-        <FlatList
-            data={entries}
-            renderItem={renderItem}
-            keyExtractor={(item) => item.id.toString()}
-            keyboardShouldPersistTaps="handled"
-            style={styles.container}
-        />
+        <View style={styles.container}>
+            {entries.map((entry, index) => (
+                <View key={entry.id} style={[styles.listItem, index === entries.length - 1 && styles.lastListItem]}>
+                    <View style={styles.itemNameContainer}>
+                        <CustomText typography="labelLg">{entry.name}</CustomText>
+                        <CustomText typography="monoSm" textColor="onSurfaceVariant">{getFormattedTime(entry.created_at)}</CustomText>
+                    </View>
+                    <Pressable onPress={() => removeFood(entry.id)}>
+                        <Ionicons name="close" size={20} style={styles.icon} />
+                    </Pressable>
+                </View>
+            ))}
+        </View>
     );
 }
 
@@ -54,8 +47,6 @@ const useStyles = () => {
             borderColor: theme.outlineVariant,
             borderRadius: BorderRadius.medium,
             backgroundColor: theme.surfaceContainer,
-            flexGrow: 0,
-            flexShrink: 1,
         },
         listItem: {
             flexDirection: 'row',
@@ -64,6 +55,9 @@ const useStyles = () => {
             padding: Spacing.three,
             borderBottomWidth: 1,
             borderBottomColor: theme.outlineVariant,
+        },
+        lastListItem: {
+            borderBottomWidth: 0,
         },
         icon: {
             color: theme.onSurfaceVariant,

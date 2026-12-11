@@ -44,7 +44,7 @@ const useStyles = () => {
             borderColor: colors.outlineVariant,
             borderRadius: BorderRadius.small,
             marginHorizontal: Spacing.four,
-            marginVertical: Spacing.two,
+            marginTop: Spacing.two,
         },
         navbarItem: {
             paddingHorizontal: Spacing.four,

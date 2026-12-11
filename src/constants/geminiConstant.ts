@@ -1,0 +1,1 @@
+export const requestPrompt = "I do not want extra information, only the result that I've asked, please, calculate the total calories, protein, fibre for the given food items: "
