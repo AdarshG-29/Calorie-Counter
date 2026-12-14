@@ -1,5 +1,7 @@
+import { FoodEntry } from "@/db/schema";
 import { geminiPostRequest } from "@/services/apis/geminiApi";
 import { GeminiRequestType, GeminiResponseType } from "@/services/types/geminiApiTypes";
+import { geminiNutritionBreakdownRequestPayload } from "@/utils/helper";
 import { useEffect, useRef, useState } from "react";
 
 type GeminiResultType = {
@@ -20,16 +22,14 @@ export const useGemini = () => {
         return () => controllerRef.current?.abort();
     }, []);
 
-    const fetchGeminiResponse = async (text: string) => {
+    const fetchGeminiResponse = async (entries: FoodEntry[]) => {
         controllerRef.current?.abort();
         const controller = new AbortController();
         controllerRef.current = controller;
 
         setGeminiResult(prev => ({ ...prev, isLoading: true }));
+        const payload = geminiNutritionBreakdownRequestPayload(entries);
 
-        const payload: GeminiRequestType = {
-            contents: [{ parts: [{ text }] }]
-        };
         try {
             const res = await geminiPostRequest<GeminiRequestType, GeminiResponseType>(payload, controller.signal);
             setGeminiResult({ res, error: null, isLoading: false });

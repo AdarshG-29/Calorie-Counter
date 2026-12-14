@@ -1,4 +1,4 @@
-import { NewFoodEntry } from "@/db/schema";
+import { FoodEntry, NewFoodEntry } from "@/db/schema";
 import { useCalorieStore } from "@/store/useCalorieStore";
 import { useSQLiteContext } from "expo-sqlite";
 import { useEffect } from "react";
@@ -21,10 +21,15 @@ export function useCalories() {
         }
         store.addFood(db, entry);
     }
+
+    const updateFoodEntries = async (entry: FoodEntry[]) => {
+        await store.updateFoodEntries(db, entry);
+        await store.getDailySummary(db);
+    }
     return {
         ...store,
         addFood,
+        updateFoodEntries,
         removeFood: (id: number) => store.removeFood(db, id),
-        setDate: (date: string) => store.setDate(db, date),
     };
 }

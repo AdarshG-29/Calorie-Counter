@@ -8,6 +8,16 @@ export async function addEntry(db: SQLiteDatabase, entry: NewFoodEntry) {
   );
 }
 
+export async function updateEntries(db: SQLiteDatabase, entries: FoodEntry[]) {
+  const promises = entries.map(entry =>
+    db.runAsync(
+      'UPDATE food_entries SET date = ?, name = ?, calories = ?, protein = ?, fibre = ? WHERE id = ?',
+      [entry.date, entry.name, entry.calories, entry.protein, entry.fibre, entry.id]
+    )
+  );
+  return Promise.all(promises);
+}
+
 export async function deleteEntry(db: SQLiteDatabase, id: number) {
   return db.runAsync('DELETE FROM food_entries WHERE id = ?', [id]);
 }

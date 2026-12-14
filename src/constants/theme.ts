@@ -78,7 +78,7 @@ export const Typography = {
   displayLg: { fontFamily: 'SpaceGrotesk_700Bold', fontSize: 32, lineHeight: 46, letterSpacing: -0.5 },
   headlineMd: { fontFamily: 'SpaceGrotesk_600SemiBold', fontSize: 22, lineHeight: 28, letterSpacing: -0.2 },
   titleLg: { fontFamily: 'SpaceGrotesk_600SemiBold', fontSize: 18, lineHeight: 24, letterSpacing: -0.1 },
-  titleMd: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 20, letterSpacing: 0 },
+  titleMd: { fontFamily: 'SpaceGrotesk_600SemiBold', fontSize: 15, lineHeight: 20, letterSpacing: 0 },
   bodyLg: { fontFamily: 'Inter_400Regular', fontSize: 16, lineHeight: 24, letterSpacing: 0 },
   bodyMd: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21, letterSpacing: 0 },
   bodySm: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, letterSpacing: 0 },

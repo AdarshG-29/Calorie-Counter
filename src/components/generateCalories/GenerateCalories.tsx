@@ -1,5 +1,5 @@
-import { requestPrompt } from "@/constants/geminiConstant";
 import { BorderRadius, Spacing } from "@/constants/theme";
+import { FoodEntry } from "@/db/schema";
 import { useTheme } from "@/hooks/use-theme";
 import { useCalories } from "@/hooks/useCalories";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -7,7 +7,7 @@ import CustomText from "../customText/CustomText";
 
 interface GenerateCaloriesProps {
     isLoading: boolean;
-    onCalculate: (text: string) => void;
+    onCalculate: (entries: FoodEntry[]) => void;
 }
 
 export function GenerateCalories({ isLoading, onCalculate }: GenerateCaloriesProps) {
@@ -15,8 +15,7 @@ export function GenerateCalories({ isLoading, onCalculate }: GenerateCaloriesPro
     const styles = useStyles();
 
     const onPress = () => {
-        const geminiInput: string = requestPrompt + entries.map((item) => item.name).join(' + ');
-        onCalculate(geminiInput);
+        onCalculate(entries);
     }
 
     return (

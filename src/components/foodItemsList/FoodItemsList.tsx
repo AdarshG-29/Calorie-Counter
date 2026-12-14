@@ -68,7 +68,7 @@ const useStyles = () => {
         emptyListContainer: {
             flexDirection: 'row',
             justifyContent: 'center',
-            marginTop: Spacing.six,
+            marginTop: Spacing.four,
             gap: Spacing.two,
             alignItems: 'center',
         }
