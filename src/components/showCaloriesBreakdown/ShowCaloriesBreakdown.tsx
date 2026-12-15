@@ -65,8 +65,8 @@ export default function ShowCaloriesBreakdown({ geminiResult, error, isLoading }
                         entries.map(entry => (
                             <View key={entry.id} style={styles.itemRow}>
                                 <CustomText typography="bodySm" textColor="onSurface">{entry.name}</CustomText>
-                                <Shimmer loading={isLoading} widths={['30%']}>
-                                <CustomText typography="monoMd">{entry.calories ?? 0} kcal</CustomText>
+                                <Shimmer loading={isLoading} widths={[64]}>
+                                    <CustomText typography="monoMd">{entry.calories ?? 0} kcal</CustomText>
                                 </Shimmer>
                             </View>
                         ))
