@@ -39,3 +39,10 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Standalone iOS device build (no dev server)
+
+- The app is signed with the Groww Apple team (`29DC9FRNK7`) via Xcode automatic signing; bundle ID is `com.adarshg.caloriecounter`.
+- To install a self-contained build (JS bundle embedded, no Metro needed) on a connected iPhone: `npx expo run:ios --device --configuration Release`. Re-run the same command after JS changes.
+- `patches/expo-modules-jsi+58.0.23.patch` (applied by `patch-package` on `postinstall`) works around expo/expo#52754 — a Swift 6.2 strict-concurrency compile error in `expo-modules-jsi` under Xcode 26.2+. Remove the patch once a fixed `expo-modules-jsi` release ships (check with `npx expo install --fix`).
+- Placeholder assets in `assets/images/` (icon, splash, favicon) were generated programmatically — replace with real artwork if needed.

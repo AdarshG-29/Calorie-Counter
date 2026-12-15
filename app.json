@@ -7,7 +7,8 @@
     "scheme": "caloriecounter",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.adarshg.caloriecounter",
+      "icon": "./assets/images/icon.png"
     },
     "android": {
       "predictiveBackGestureEnabled": false
